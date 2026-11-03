@@ -82,27 +82,26 @@ export default function AdminDashboard() {
   if (loading) return <p style={{ padding: '2rem', fontFamily: 'sans-serif' }}>Loading...</p>
 
   return (
-    <main style={{ fontFamily: "'Inter', sans-serif", background: '#fafafa', minHeight: '100vh', color: '#0a0a0a' }}>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <main style={{ fontFamily: 'inherit', background: 'var(--paper)', minHeight: '100vh', color: 'var(--ink)' }}>
 
-      <button onClick={() => router.push('/')} style={{ position: 'fixed', top: '1.25rem', left: '1.25rem', background: '#0a0a0a', color: '#fff', border: 'none', borderRadius: '999px', padding: '0.5rem 1rem', fontSize: '0.8rem', fontWeight: 500, cursor: 'pointer', zIndex: 999 }}>← Home</button>
+      <button onClick={() => router.push('/')} style={{ position: 'fixed', top: '1.25rem', left: '1.25rem', background: 'var(--ink)', color: 'var(--paper)', border: 'none', borderRadius: '999px', padding: '0.5rem 1rem', fontSize: '0.8rem', fontWeight: 500, cursor: 'pointer', zIndex: 999 }}>← Home</button>
 
       {/* Nav */}
-      <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.25rem 2rem', borderBottom: '1px solid #f0f0f0', background: '#fff' }}>
+      <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.25rem 2rem', borderBottom: '1px solid var(--line)', background: 'var(--surface)' }}>
         <div style={{ width: '80px' }} />
         <span style={{ fontWeight: 600, fontSize: '1rem' }}>Admin Dashboard</span>
-        <button onClick={handleLogout} style={{ fontSize: '0.85rem', color: '#aaa', background: 'none', border: 'none', cursor: 'pointer', width: '80px', textAlign: 'right' }}>Log out</button>
+        <button onClick={handleLogout} style={{ fontSize: '0.85rem', color: 'var(--muted)', background: 'none', border: 'none', cursor: 'pointer', width: '80px', textAlign: 'right' }}>Log out</button>
       </nav>
 
       {/* Stats row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px', background: '#e8e8e8', borderBottom: '1px solid #e8e8e8' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px', background: 'var(--line)', borderBottom: '1px solid var(--line)' }}>
         {[
           { label: 'Total bookings', value: bookings.length },
           { label: 'Upcoming', value: upcomingBookings.length },
           { label: 'Past bookings', value: pastBookings.length },
         ].map((stat) => (
-          <div key={stat.label} style={{ background: '#fff', padding: '1.5rem 2rem' }}>
-            <p style={{ fontSize: '0.75rem', color: '#aaa', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{stat.label}</p>
+          <div key={stat.label} style={{ background: 'var(--surface)', padding: '1.5rem 2rem' }}>
+            <p style={{ fontSize: '0.75rem', color: 'var(--muted)', marginBottom: '0.4rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{stat.label}</p>
             <p style={{ fontSize: '1.75rem', fontWeight: 600, letterSpacing: '-0.02em' }}>{stat.value}</p>
           </div>
         ))}
@@ -115,32 +114,32 @@ export default function AdminDashboard() {
           <div>
             {upcomingBookings.length > 0 && (
               <div style={{ marginBottom: '3rem' }}>
-                <h2 style={{ fontSize: '0.75rem', fontWeight: 500, color: '#aaa', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1rem' }}>Upcoming</h2>
-                <div style={{ background: '#fff', border: '1px solid #f0f0f0', borderRadius: '12px', overflow: 'hidden' }}>
+                <h2 style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1rem' }}>Upcoming</h2>
+                <div style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '12px', overflow: 'hidden' }}>
                   {upcomingBookings.map((b, i) => (
-                    <div key={b.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.1rem 1.5rem', borderBottom: i < upcomingBookings.length - 1 ? '1px solid #f0f0f0' : 'none' }}>
+                    <div key={b.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.1rem 1.5rem', borderBottom: i < upcomingBookings.length - 1 ? '1px solid var(--line)' : 'none' }}>
                       <div>
                         <p style={{ fontWeight: 500, fontSize: '0.95rem', marginBottom: '0.2rem' }}>{b.customer_name}</p>
-                        <p style={{ fontSize: '0.8rem', color: '#aaa' }}>{b.customer_email}</p>
+                        <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{b.customer_email}</p>
                         {b.notes && (
-                          <p style={{ fontSize: '0.8rem', color: '#888', marginTop: '0.3rem', fontStyle: 'italic' }}>"{b.notes}"</p>
+                          <p style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '0.3rem', fontStyle: 'italic' }}>"{b.notes}"</p>
                         )}
                       </div>
                       <div style={{ textAlign: 'center' }}>
                         <p style={{ fontWeight: 500, fontSize: '0.9rem', marginBottom: '0.2rem' }}>{b.services?.name}</p>
-                        <p style={{ fontSize: '0.8rem', color: '#aaa' }}>{formatDate(b.time_slots?.slot_date)} · {formatTime(b.time_slots?.start_time)}</p>
+                        <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{formatDate(b.time_slots?.slot_date)} · {formatTime(b.time_slots?.start_time)}</p>
                       </div>
                       <div style={{ display: 'flex', gap: '0.5rem' }}>
                         <button
                           onClick={() => openEditBooking(b)}
-                          style={{ padding: '0.4rem 0.9rem', fontSize: '0.8rem', borderRadius: '999px', border: '1px solid #e8e8e8', background: '#fff', cursor: 'pointer', fontWeight: 500 }}
+                          style={{ padding: '0.4rem 0.9rem', fontSize: '0.8rem', borderRadius: '999px', border: '1px solid var(--line)', background: 'var(--surface)', cursor: 'pointer', fontWeight: 500 }}
                         >
                           Edit
                         </button>
                         <button
                           onClick={() => handleDeleteBooking(b.id, b.time_slots?.id)}
                           disabled={deletingId === b.id}
-                          style={{ padding: '0.4rem 0.9rem', fontSize: '0.8rem', borderRadius: '999px', border: '1px solid #fee2e2', background: '#fff', color: '#e53e3e', cursor: 'pointer', fontWeight: 500 }}
+                          style={{ padding: '0.4rem 0.9rem', fontSize: '0.8rem', borderRadius: '999px', border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--danger)', cursor: 'pointer', fontWeight: 500 }}
                         >
                           {deletingId === b.id ? '...' : 'Delete'}
                         </button>
@@ -153,24 +152,24 @@ export default function AdminDashboard() {
 
             {pastBookings.length > 0 && (
               <div>
-                <h2 style={{ fontSize: '0.75rem', fontWeight: 500, color: '#aaa', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1rem' }}>Past</h2>
-                <div style={{ background: '#fff', border: '1px solid #f0f0f0', borderRadius: '12px', overflow: 'hidden' }}>
+                <h2 style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1rem' }}>Past</h2>
+                <div style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '12px', overflow: 'hidden' }}>
                   {pastBookings.map((b, i) => (
-                    <div key={b.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.1rem 1.5rem', borderBottom: i < pastBookings.length - 1 ? '1px solid #f0f0f0' : 'none', opacity: 0.5 }}>
+                    <div key={b.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.1rem 1.5rem', borderBottom: i < pastBookings.length - 1 ? '1px solid var(--line)' : 'none', opacity: 0.5 }}>
                       <div>
                         <p style={{ fontWeight: 500, fontSize: '0.95rem', marginBottom: '0.2rem' }}>{b.customer_name}</p>
-                        <p style={{ fontSize: '0.8rem', color: '#aaa' }}>{b.customer_email}</p>
+                        <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{b.customer_email}</p>
                         {b.notes && (
-                          <p style={{ fontSize: '0.8rem', color: '#888', marginTop: '0.3rem', fontStyle: 'italic' }}>"{b.notes}"</p>
+                          <p style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '0.3rem', fontStyle: 'italic' }}>"{b.notes}"</p>
                         )}
                       </div>
                       <div style={{ textAlign: 'center' }}>
                         <p style={{ fontWeight: 500, fontSize: '0.9rem', marginBottom: '0.2rem' }}>{b.services?.name}</p>
-                        <p style={{ fontSize: '0.8rem', color: '#aaa' }}>{formatDate(b.time_slots?.slot_date)} · {formatTime(b.time_slots?.start_time)}</p>
+                        <p style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>{formatDate(b.time_slots?.slot_date)} · {formatTime(b.time_slots?.start_time)}</p>
                       </div>
                       <button
                         onClick={() => handleDeleteBooking(b.id, b.time_slots?.id)}
-                        style={{ padding: '0.4rem 0.9rem', fontSize: '0.8rem', borderRadius: '999px', border: '1px solid #fee2e2', background: '#fff', color: '#e53e3e', cursor: 'pointer', fontWeight: 500 }}
+                        style={{ padding: '0.4rem 0.9rem', fontSize: '0.8rem', borderRadius: '999px', border: '1px solid var(--line)', background: 'var(--surface)', color: 'var(--danger)', cursor: 'pointer', fontWeight: 500 }}
                       >
                         Delete
                       </button>
@@ -181,7 +180,7 @@ export default function AdminDashboard() {
             )}
 
             {bookings.length === 0 && (
-              <p style={{ color: '#aaa', fontSize: '0.9rem' }}>No bookings yet.</p>
+              <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>No bookings yet.</p>
             )}
           </div>
         )}
@@ -191,30 +190,30 @@ export default function AdminDashboard() {
       {/* Edit booking modal */}
       {editingBooking && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ background: '#fff', borderRadius: '16px', padding: '2rem', width: '100%', maxWidth: '420px', margin: '1rem' }}>
+          <div style={{ background: 'var(--surface)', borderRadius: '16px', padding: '2rem', width: '100%', maxWidth: '420px', margin: '1rem' }}>
             <h2 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '1.5rem' }}>Edit booking</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#555', marginBottom: '0.4rem' }}>Name</label>
-                <input type="text" value={editName} onChange={(e) => setEditName(e.target.value)} style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid #e8e8e8', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }} />
+                <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--ink-2)', marginBottom: '0.4rem' }}>Name</label>
+                <input type="text" value={editName} onChange={(e) => setEditName(e.target.value)} style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid var(--line)', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }} />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#555', marginBottom: '0.4rem' }}>Email</label>
-                <input type="email" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid #e8e8e8', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }} />
+                <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--ink-2)', marginBottom: '0.4rem' }}>Email</label>
+                <input type="email" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid var(--line)', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }} />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#555', marginBottom: '0.4rem' }}>Notes</label>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--ink-2)', marginBottom: '0.4rem' }}>Notes</label>
                 <textarea
                   value={editNotes}
                   onChange={(e) => setEditNotes(e.target.value)}
                   rows={3}
-                  style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid #e8e8e8', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box', resize: 'vertical', fontFamily: "'Inter', sans-serif" }}
+                  style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid var(--line)', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit' }}
                 />
               </div>
             </div>
             <div style={{ display: 'flex', gap: '0.75rem' }}>
-              <button onClick={handleSaveEdit} style={{ flex: 1, background: '#0a0a0a', color: '#fff', padding: '0.75rem', borderRadius: '999px', fontSize: '0.875rem', fontWeight: 500, border: 'none', cursor: 'pointer' }}>Save changes</button>
-              <button onClick={() => setEditingBooking(null)} style={{ flex: 1, background: '#fff', color: '#0a0a0a', padding: '0.75rem', borderRadius: '999px', fontSize: '0.875rem', fontWeight: 500, border: '1px solid #e8e8e8', cursor: 'pointer' }}>Cancel</button>
+              <button onClick={handleSaveEdit} style={{ flex: 1, background: 'var(--ink)', color: 'var(--paper)', padding: '0.75rem', borderRadius: '999px', fontSize: '0.875rem', fontWeight: 500, border: 'none', cursor: 'pointer' }}>Save changes</button>
+              <button onClick={() => setEditingBooking(null)} style={{ flex: 1, background: 'var(--surface)', color: 'var(--ink)', padding: '0.75rem', borderRadius: '999px', fontSize: '0.875rem', fontWeight: 500, border: '1px solid var(--line)', cursor: 'pointer' }}>Cancel</button>
             </div>
           </div>
         </div>

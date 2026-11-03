@@ -1,220 +1,166 @@
 'use client'
 
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import Reveal from './components/Reveal'
+
+const WORK = [
+  { src: '/images/Haircut1.png', alt: 'Taper haircut', label: 'Taper' },
+  { src: '/images/Haircut2.png', alt: 'Taper haircut', label: 'Taper' },
+  { src: '/images/Haircut3.png', alt: 'Taper haircut', label: 'Taper' },
+  { src: '/images/Haircut4.png', alt: 'Taper haircut', label: 'Taper' },
+  { src: '/images/Haircut5.png', alt: 'Taper haircut', label: 'Taper' },
+  { src: '/images/Haircut6.png', alt: 'Buzz cut', label: 'Buzz cut' },
+]
+
+const SERVICES = [
+  { name: 'Fade', duration: '30 min', price: '$25' },
+  { name: 'Haircut', duration: '20 min', price: '$25' },
+  { name: 'Beard Trim', duration: '10 min', price: '$5' },
+]
+
+const SOCIALS = [
+  { label: 'Instagram', handle: '@the_chop_shop1', href: 'https://www.instagram.com/the_chop_shop1/' },
+  { label: 'TikTok', handle: '@chopshopbarbers0', href: 'https://www.tiktok.com/@chopshopbarbers0' },
+]
+
+const CDN = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons'
+const SI = 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons'
+const TOOLS = [
+  { name: 'Next.js', logo: `${CDN}/nextjs/nextjs-original.svg` },
+  { name: 'React', logo: `${CDN}/react/react-original.svg` },
+  { name: 'Node.js', logo: `${CDN}/nodejs/nodejs-original.svg` },
+  { name: 'Supabase', logo: `${CDN}/supabase/supabase-original.svg` },
+  { name: 'PostgreSQL', logo: `${CDN}/postgresql/postgresql-original.svg` },
+  { name: 'Stripe', logo: `${SI}/stripe.svg` },
+  { name: 'Resend', logo: `${SI}/resend.svg` },
+  { name: 'Twilio', logo: `${SI}/twilio.svg` },
+  { name: 'Vercel', logo: `${CDN}/vercel/vercel-original.svg` },
+  { name: 'GitHub', logo: `${CDN}/github/github-original.svg` },
+]
 
 export default function Home() {
   const router = useRouter()
+  const book = () => router.push('/book')
 
   return (
-    <main style={{ fontFamily: "'Inter', sans-serif", background: '#fff', color: '#0a0a0a' }}>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
+    <main>
       {/* ── NAV ── */}
-      <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.25rem 2rem', borderBottom: '1px solid #f0f0f0' }}>
-        <span style={{ fontWeight: 600, fontSize: '1rem', letterSpacing: '-0.01em' }}>Aarya Cuts</span>
-        <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-          <a href="#work" style={{ fontSize: '0.875rem', color: '#555', textDecoration: 'none' }}>Work</a>
-          <a href="#about" style={{ fontSize: '0.875rem', color: '#555', textDecoration: 'none' }}>About</a>
-          <a href="#social" style={{ fontSize: '0.875rem', color: '#555', textDecoration: 'none' }}>Social</a>
-          <a href="/style-quiz" style={{ fontSize: '0.875rem', color: '#555', textDecoration: 'none' }}>Style quiz</a>
-          <button
-            onClick={() => router.push('/book')}
-            style={{ background: '#0a0a0a', color: '#fff', padding: '0.5rem 1.25rem', borderRadius: '999px', fontSize: '0.875rem', border: 'none', cursor: 'pointer', fontWeight: 500 }}
-          >
-            Book now
-          </button>
+      <nav className="nav">
+        <Link href="/" className="brand"><span className="brand-mark" />Aarya Cuts</Link>
+        <div className="nav-links">
+          <a href="#work" className="nav-link">Work</a>
+          <a href="#about" className="nav-link">About</a>
+          <a href="#services" className="nav-link">Services</a>
+          <a href="/style-quiz" className="nav-link">Style quiz</a>
+          <button onClick={book} className="btn btn-primary btn-sm">Book now</button>
         </div>
       </nav>
 
       {/* ── HERO ── */}
-      <section style={{ maxWidth: '680px', margin: '0 auto', padding: '5rem 2rem 4rem', textAlign: 'center' }}>
-        <p style={{ fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#aaa', marginBottom: '1.25rem' }}>
-          Affordable Cuts  · Princeton & New Brunswick, NJ
+      <section className="hero">
+        <p className="eyebrow rise" style={{ '--d': '0.05s', marginBottom: '1.5rem' }}>
+          Princeton &amp; New Brunswick, NJ
         </p>
-        <h1 style={{ fontSize: '3rem', fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.03em', marginBottom: '1.25rem' }}>
-          A fresh cut,<br />wherever you are.
+        <h1 className="display rise" style={{ '--d': '0.15s' }}>
+          A fresh cut,<br /><em>wherever</em> you are.
         </h1>
-        <p style={{ fontSize: '1rem', color: '#666', fontWeight: 300, lineHeight: 1.75, marginBottom: '2.5rem' }}>
-          Precision cuts. Clean experience. On your schedule.
+        <p className="lead rise" style={{ '--d': '0.3s', maxWidth: '30rem', margin: '0 auto 2.5rem' }}>
+          Precision cuts. Clean experience. On your schedule — affordable, and at your door.
         </p>
-        <button
-          onClick={() => router.push('/book')}
-          style={{ background: '#0a0a0a', color: '#fff', padding: '0.875rem 2.5rem', borderRadius: '999px', fontSize: '0.9rem', fontWeight: 500, border: 'none', cursor: 'pointer' }}
-        >
-          Book an appointment
-        </button>
-        <p style={{ marginTop: '1.25rem', fontSize: '0.85rem', color: '#aaa' }}>
-          Not sure what to get?{' '}
-          <a href="/style-quiz" style={{ color: '#0a0a0a', fontWeight: 500, textDecoration: 'none' }}>Take the style quiz →</a>
-        </p>
+        <div className="rise" style={{ '--d': '0.42s', display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <button onClick={book} className="btn btn-primary">Book an appointment</button>
+          <a href="/style-quiz" className="btn btn-ghost">Take the style quiz</a>
+        </div>
       </section>
 
-      {/* ── WORK / GALLERY ── */}
-      {/* Replace the placeholder divs below with <img> tags pointing to your own haircut photos */}
-      {/* Example: <img src="/images/cut1.jpg" alt="Fade haircut" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> */}
-      <section id="work" style={{ padding: '4rem 2rem', maxWidth: '960px', margin: '0 auto' }}>
-        <h2 style={{ fontSize: '1.1rem', fontWeight: 500, marginBottom: '1.5rem', letterSpacing: '-0.01em' }}>The work</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
-
-          {/* IMAGE SLOT 1 — replace this div with your photo */}
-          <img src="/images/Haircut1.png" alt="Fade haircut" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-
-          {/* IMAGE SLOT 2 — replace this div with your photo */}
-          <img src="/images/Haircut2.png" alt="Buzz cut" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-
-          {/* IMAGE SLOT 3 — replace this div with your photo */}
-          <img src="/images/Haircut3.png" alt="Undercut" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-
-          {/* IMAGE SLOT 4 — replace this div with your photo */}
-          <img src="/images/Haircut4.png" alt="Crew cut" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-
-          {/* IMAGE SLOT 5 — replace this div with your photo */}
-          <img src="/images/Haircut5.png" alt="Pompadour" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-
-          {/* IMAGE SLOT 6 — replace this div with your photo */}
-          <img src="/images/Haircut6.png" alt="Buzz cut" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-
+      {/* ── WORK ── */}
+      <section id="work" className="container-wide">
+        <Reveal>
+          <p className="eyebrow" style={{ marginBottom: '0.75rem' }}>Portfolio</p>
+          <h2 className="section-title">The work</h2>
+        </Reveal>
+        <div className="gallery">
+          {WORK.map((w, i) => (
+            <Reveal key={w.src} delay={(i % 3) * 0.1} as="figure" className="tile">
+              <img src={w.src} alt={w.alt} loading="lazy" />
+              <figcaption>{w.label}</figcaption>
+            </Reveal>
+          ))}
         </div>
       </section>
 
       {/* ── ABOUT ── */}
-      <section id="about" style={{ maxWidth: '680px', margin: '0 auto', padding: '4rem 2rem', borderTop: '1px solid #f0f0f0' }}>
-        <h2 style={{ fontSize: '1.1rem', fontWeight: 500, marginBottom: '1.5rem' }}>About</h2>
-        <div style={{ display: 'flex', gap: '2.5rem', alignItems: 'flex-start' }}>
-
-          {/* PROFILE PHOTO — replace this div with your photo */}
-          {/* Example: <img src="/images/me.jpg" alt="Your name" style={{ width: '100px', height: '100px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} /> */}
-          <img src="/images/ProfessionalHeadShot.png" alt="Aarya Vulupala" style={{ width: '100px', height: '100px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
-
-          <div>
-            {/* UPDATE: Replace with your name and bio */}
-            <p style={{ fontWeight: 500, marginBottom: '0.5rem' }}>Aarya Vulupala</p>
-            <p style={{ fontSize: '0.9rem', color: '#666', lineHeight: 1.75, fontWeight: 300 }}>
-              I'm a barber based in Princeton & New Brunwsick, New Jersey. I bring the barbershop experience to you — at home, at the office, wherever works. Precision cuts, clean fades, and zero commute.
-            </p>
+      <section id="about" className="container" style={{ paddingTop: 0 }}>
+        <Reveal>
+          <p className="eyebrow" style={{ marginBottom: '0.75rem' }}>Your barber</p>
+          <h2 className="section-title">About</h2>
+          <div className="about">
+            <img src="/images/ProfessionalHeadShot.png" alt="Aarya Vulupala" className="avatar" />
+            <div>
+              <p className="font-display" style={{ fontSize: '1.4rem', marginBottom: '0.5rem' }}>Aarya Vulupala</p>
+              <p className="lead" style={{ fontSize: '0.98rem' }}>
+                I&apos;m a barber based in Princeton &amp; New Brunswick, New Jersey. I bring the barbershop experience to you — at home, at the office, wherever works. Precision cuts, clean fades, and zero commute.
+              </p>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
-
       {/* ── TICKER ── */}
-<div style={{ borderTop: '1px solid #f0f0f0', borderBottom: '1px solid #f0f0f0', padding: '1rem 0', overflow: 'hidden', position: 'relative' }}>
-  {/* Fade edges */}
-  <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '120px', background: 'linear-gradient(to right, #fff, transparent)', zIndex: 2 }} />
-  <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '120px', background: 'linear-gradient(to left, #fff, transparent)', zIndex: 2 }} />
-
-  <style>{`
-    @keyframes ticker {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: ticker 25s linear infinite;
-    }
-    .ticker-track:hover {
-      animation-play-state: paused;
-    }
-  `}</style>
-
-  <div className="ticker-track">
-    {[
-  { name: 'Next.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
-  { name: 'React', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-  { name: 'Node.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-  { name: 'Supabase', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg' },
-  { name: 'PostgreSQL', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-  { name: 'Stripe', logo: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/stripe.svg' },
-  { name: 'Resend', logo: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/resend.svg' },
-  { name: 'Twilio', logo: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/twilio.svg' },
-  { name: 'Vercel', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg' },
-  { name: 'GitHub', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' },
-  // Duplicate for seamless loop
-  { name: 'Next.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg' },
-  { name: 'React', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-  { name: 'Node.js', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg' },
-  { name: 'Supabase', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg' },
-  { name: 'PostgreSQL', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-  { name: 'Stripe', logo: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/stripe.svg' },
-  { name: 'Resend', logo: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/resend.svg' },
-  { name: 'Twilio', logo: 'https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/twilio.svg' },
-  { name: 'Vercel', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg' },
-  { name: 'GitHub', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg' },
-].map((tool, i) => (
-  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0 2.5rem', whiteSpace: 'nowrap' }}>
-    <img src={tool.logo} alt={tool.name} style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
-    <span style={{ fontSize: '0.8rem', fontWeight: 500, color: '#888', letterSpacing: '0.05em' }}>{tool.name}</span>
-    <span style={{ marginLeft: '2.5rem', color: '#ddd', fontSize: '0.6rem' }}>◆</span>
-  </div>
-))}
-  </div>
-</div>
-
-
-
-      {/* ── SERVICES ── */}
-      <section style={{ maxWidth: '680px', margin: '0 auto', padding: '4rem 2rem', borderTop: '1px solid #f0f0f0' }}>
-        <h2 style={{ fontSize: '1.1rem', fontWeight: 500, marginBottom: '1.5rem' }}>Services</h2>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {[
-            { name: 'Fade', duration: '30 min', price: '$25' },
-            { name: 'Haircut', duration: '20 min', price: '$25' },
-            { name: 'Beard Trim', duration: '10 min', price: '$5' },
-          ].map((s, i, arr) => (
-            <div key={s.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.1rem 0', borderBottom: i < arr.length - 1 ? '1px solid #f0f0f0' : 'none' }}>
-              <div>
-                <p style={{ fontWeight: 500, fontSize: '0.95rem', marginBottom: '0.2rem' }}>{s.name}</p>
-                <p style={{ fontSize: '0.8rem', color: '#aaa' }}>{s.duration}</p>
-              </div>
-              <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>{s.price}</span>
+      <div className="marquee" aria-label="Built with">
+        <div className="marquee-track">
+          {[...TOOLS, ...TOOLS].map((tool, i) => (
+            <div key={i} className="marquee-item">
+              <img src={tool.logo} alt="" width={22} height={22} style={{ objectFit: 'contain' }} />
+              <span style={{ fontSize: '0.8rem', fontWeight: 500, color: 'var(--ink-2)', letterSpacing: '0.04em' }}>{tool.name}</span>
             </div>
           ))}
         </div>
-        <button
-          onClick={() => router.push('/book')}
-          style={{ marginTop: '2rem', width: '100%', padding: '0.875rem', background: '#0a0a0a', color: '#fff', borderRadius: '999px', fontSize: '0.9rem', fontWeight: 500, border: 'none', cursor: 'pointer' }}
-        >
-          Book now
-        </button>
+      </div>
+
+      {/* ── SERVICES ── */}
+      <section id="services" className="container">
+        <Reveal>
+          <p className="eyebrow" style={{ marginBottom: '0.75rem' }}>Menu</p>
+          <h2 className="section-title">Services</h2>
+          <div>
+            {SERVICES.map((s) => (
+              <div key={s.name} className="service-row">
+                <div>
+                  <p className="font-display" style={{ fontSize: '1.3rem' }}>{s.name}</p>
+                  <p className="sub">{s.duration}</p>
+                </div>
+                <span className="price">{s.price}</span>
+              </div>
+            ))}
+          </div>
+          <button onClick={book} className="btn btn-primary btn-block" style={{ marginTop: '2rem' }}>Book now</button>
+        </Reveal>
       </section>
 
       {/* ── SOCIAL ── */}
-      {/* UPDATE: Replace the href values with your actual social media links */}
-      <section id="social" style={{ maxWidth: '680px', margin: '0 auto', padding: '4rem 2rem', borderTop: '1px solid #f0f0f0' }}>
-        <h2 style={{ fontSize: '1.1rem', fontWeight: 500, marginBottom: '1.5rem' }}>Follow the work</h2>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          {[
-            { label: 'Instagram', handle: '@the_chop_shop1', href: 'https://www.instagram.com/the_chop_shop1/' },
-            { label: 'TikTok', handle: '@chopshopbarbers0', href: 'https://www.tiktok.com/@chopshopbarbers0' },
-          ].map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.25rem', border: '1px solid #f0f0f0', borderRadius: '12px', textDecoration: 'none', color: '#0a0a0a', transition: 'background 0.15s' }}
-              onMouseEnter={e => e.currentTarget.style.background = '#fafafa'}
-              onMouseLeave={e => e.currentTarget.style.background = '#fff'}
-            >
-              <span style={{ fontSize: '0.9rem', fontWeight: 500 }}>{s.label}</span>
-              <span style={{ fontSize: '0.85rem', color: '#aaa' }}>{s.handle} →</span>
-            </a>
-          ))}
-        </div>
+      <section id="social" className="container" style={{ paddingTop: 0 }}>
+        <Reveal>
+          <p className="eyebrow" style={{ marginBottom: '0.75rem' }}>Social</p>
+          <h2 className="section-title">Follow the work</h2>
+          <div className="option-list">
+            {SOCIALS.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="option" style={{ textDecoration: 'none' }}>
+                <span className="option-title" style={{ margin: 0 }}>{s.label}</span>
+                <span className="sub">{s.handle} <span className="arrow">→</span></span>
+              </a>
+            ))}
+          </div>
+        </Reveal>
       </section>
 
       {/* ── FOOTER ── */}
-      <footer style={{ borderTop: '1px solid #f0f0f0', padding: '2rem', textAlign: 'center' }}>
-  <p style={{ fontSize: '0.8rem', color: '#bbb' }}>&#169; 2023 Aarya Cuts · Princeton & New Brunswick, New Jersey</p>
-  <a
-    href="/admin/login"
-    style={{ fontSize: '0.75rem', color: '#ddd', textDecoration: 'none', marginTop: '0.5rem', display: 'inline-block' }}
-  >
-    Barber login
-  </a>
-</footer>
-
+      <footer style={{ background: 'var(--ink)', color: 'var(--paper)', padding: '3.5rem 1.5rem', textAlign: 'center' }}>
+        <p className="font-display" style={{ fontSize: '1.6rem', marginBottom: '0.5rem' }}>Aarya Cuts</p>
+        <p style={{ fontSize: '0.82rem', color: '#a79f90' }}>&copy; {new Date().getFullYear()} Aarya Cuts · Princeton &amp; New Brunswick, New Jersey</p>
+        <a href="/admin/login" style={{ fontSize: '0.75rem', color: '#6f685b', textDecoration: 'none', marginTop: '1rem', display: 'inline-block' }}>Barber login</a>
+      </footer>
     </main>
   )
 }

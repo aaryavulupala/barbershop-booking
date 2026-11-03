@@ -27,52 +27,26 @@ export default function AdminLogin() {
   }
 
   return (
-    <main style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Inter', sans-serif", background: '#fff' }}>
-        <button
-  onClick={() => router.push('/')}
-  style={{ position: 'fixed', top: '1.25rem', left: '1.25rem', background: '#0a0a0a', color: '#fff', border: 'none', borderRadius: '999px', padding: '0.5rem 1rem', fontSize: '0.8rem', fontWeight: 500, cursor: 'pointer', zIndex: 999 }}
->
-  ← Home
-</button>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <main className="center-screen" style={{ background: 'radial-gradient(60% 50% at 50% 0%, var(--brass-soft), transparent 70%)' }}>
+      <button onClick={() => router.push('/')} className="back-pill">← Home</button>
 
-      <div style={{ width: '100%', maxWidth: '380px', padding: '2rem' }}>
-        <h1 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '0.5rem', letterSpacing: '-0.01em' }}>Barber login</h1>
-        <p style={{ fontSize: '0.875rem', color: '#aaa', marginBottom: '2rem' }}>Aarya Cuts admin access</p>
+      <div className="card card-pad page-in" style={{ width: '100%', maxWidth: '400px', padding: '2.25rem', textAlign: 'left', boxShadow: 'var(--shadow-lg)' }}>
+        <p className="eyebrow" style={{ marginBottom: '0.6rem' }}>Aarya Cuts admin</p>
+        <h1 className="page-title" style={{ fontSize: '1.9rem', marginBottom: '1.75rem' }}>Barber login</h1>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div className="field" style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', color: '#555', marginBottom: '0.4rem' }}>Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid #e8e8e8', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }}
-            />
+            <label htmlFor="email">Email</label>
+            <input id="email" className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+          </div>
+          <div>
+            <label htmlFor="password">Password</label>
+            <input id="password" className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" onKeyDown={(e) => e.key === 'Enter' && handleLogin()} />
           </div>
 
-          <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', color: '#555', marginBottom: '0.4rem' }}>Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
-              style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid #e8e8e8', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }}
-            />
-          </div>
+          {error && <p style={{ fontSize: '0.85rem', color: 'var(--danger)' }}>{error}</p>}
 
-          {error && (
-            <p style={{ fontSize: '0.85rem', color: '#e53e3e' }}>{error}</p>
-          )}
-
-          <button
-            onClick={handleLogin}
-            disabled={loading}
-            style={{ background: '#0a0a0a', color: '#fff', padding: '0.875rem', borderRadius: '999px', fontSize: '0.9rem', fontWeight: 500, border: 'none', cursor: 'pointer', opacity: loading ? 0.6 : 1 }}
-          >
+          <button onClick={handleLogin} disabled={loading} className="btn btn-primary btn-block">
             {loading ? 'Logging in...' : 'Log in'}
           </button>
         </div>

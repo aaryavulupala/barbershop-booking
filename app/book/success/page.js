@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 import AddToCalendar from '@/app/components/AddToCalendar'
+import { Check } from '@/app/components/FlowShell'
 
 function SuccessContent() {
   const [status, setStatus] = useState('loading')
@@ -33,33 +34,33 @@ function SuccessContent() {
   }, [sessionId])
 
   if (status === 'loading') return (
-    <main style={{ fontFamily: "'Inter', sans-serif", minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <p style={{ color: '#aaa' }}>Confirming your booking...</p>
+    <main className="center-screen">
+      <div className="spinner" style={{ marginBottom: '1rem' }} />
+      <p className="sub">Confirming your booking...</p>
     </main>
   )
 
   if (status === 'error') return (
-    <main style={{ fontFamily: "'Inter', sans-serif", minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '2rem' }}>
-      <h1 style={{ fontSize: '1.5rem', fontWeight: 600, marginBottom: '0.5rem' }}>{failReason === 'slot_taken' ? 'That time was just taken' : 'Something went wrong'}</h1>
-      <p style={{ color: '#aaa', marginBottom: '2rem' }}>
+    <main className="center-screen page-in">
+      <h1 className="page-title">{failReason === 'slot_taken' ? 'That time was just taken' : 'Something went wrong'}</h1>
+      <p className="sub" style={{ marginBottom: '2rem', maxWidth: '26rem' }}>
         {failReason === 'slot_taken'
           ? 'Someone booked it a moment before you. Your payment has been refunded in full. Please pick another time.'
           : 'Your payment may have gone through but the booking failed. Please contact us.'}
       </p>
-      <button onClick={() => router.push('/')} style={{ background: '#0a0a0a', color: '#fff', padding: '0.875rem 2.5rem', borderRadius: '999px', fontSize: '0.9rem', fontWeight: 500, border: 'none', cursor: 'pointer' }}>Go home</button>
+      <button onClick={() => router.push('/')} className="btn btn-primary">Go home</button>
     </main>
   )
 
   return (
-    <main style={{ fontFamily: "'Inter', sans-serif", minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '2rem', background: '#fff' }}>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-      <div style={{ fontSize: '3rem', marginBottom: '1.5rem' }}>✂️</div>
-      <h1 style={{ fontSize: '1.75rem', fontWeight: 600, letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>You're booked & paid!</h1>
-      <p style={{ fontSize: '0.9rem', color: '#aaa', fontWeight: 300, marginBottom: '2.5rem' }}>Payment confirmed. Check your email for your receipt and booking details.</p>
-      <AddToCalendar appointment={appointment} />
-      <button onClick={() => router.push('/')} style={{ background: '#0a0a0a', color: '#fff', padding: '0.875rem 2.5rem', borderRadius: '999px', fontSize: '0.9rem', fontWeight: 500, border: 'none', cursor: 'pointer' }}>
-        Back to home
-      </button>
+    <main className="center-screen">
+      <Check />
+      <h1 className="page-title rise" style={{ '--d': '0.7s' }}>You&apos;re booked &amp; paid!</h1>
+      <p className="sub rise" style={{ '--d': '0.8s', marginBottom: '2.5rem' }}>Payment confirmed. Check your email for your receipt and booking details.</p>
+      <div className="rise" style={{ '--d': '0.9s' }}>
+        <AddToCalendar appointment={appointment} />
+        <button onClick={() => router.push('/')} className="btn btn-primary">Back to home</button>
+      </div>
     </main>
   )
 }

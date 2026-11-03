@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { QUESTIONS, scoreCuts } from '@/lib/styleQuiz'
+import FlowShell from '@/app/components/FlowShell'
 
 // ── Reference illustrations ──
 
@@ -16,7 +17,7 @@ const FACE_PATHS = {
 }
 
 function FaceShape({ shape, active }) {
-  const stroke = active ? '#fff' : '#0a0a0a'
+  const stroke = active ? '#f7f3ec' : '#15120f'
   return (
     <svg width="64" height="80" viewBox="0 0 80 100" fill="none">
       <path d={FACE_PATHS[shape]} stroke={stroke} strokeWidth="2.5" strokeLinejoin="round" />
@@ -50,7 +51,7 @@ function Strands({ type, count = 4, width = 2, active }) {
         <path
           key={i}
           d={strandPath(type, 4 + gap * (i + 1))}
-          stroke={active ? '#fff' : '#0a0a0a'}
+          stroke={active ? '#f7f3ec' : '#15120f'}
           strokeWidth={width}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -68,7 +69,7 @@ function Visual({ kind, option, active }) {
   if (kind === 'density') return <Strands type="wavy" active={active} {...DENSITY[option.value]} />
   if (kind === 'color') {
     return (
-      <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: `linear-gradient(135deg, ${option.swatch[0]}, ${option.swatch[1]})`, border: active ? '2px solid #fff' : '1px solid #e8e8e8' }} />
+      <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: `linear-gradient(135deg, ${option.swatch[0]}, ${option.swatch[1]})`, border: active ? '2px solid #f7f3ec' : '1px solid var(--line)' }} />
     )
   }
   return null
@@ -100,41 +101,29 @@ export default function StyleQuiz() {
   }
 
   return (
-    <main style={{ fontFamily: "'Inter', sans-serif", background: '#fff', color: '#0a0a0a', minHeight: '100vh' }}>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-      <button onClick={() => router.push('/')} style={{ position: 'fixed', top: '1.25rem', left: '1.25rem', background: '#0a0a0a', color: '#fff', border: 'none', borderRadius: '999px', padding: '0.5rem 1rem', fontSize: '0.8rem', fontWeight: 500, cursor: 'pointer', zIndex: 999 }}>← Home</button>
-
-      <nav style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.25rem 2rem', borderBottom: '1px solid #f0f0f0' }}>
-        <span style={{ fontWeight: 600, fontSize: '1rem', letterSpacing: '-0.01em' }}>Aarya Cuts</span>
-      </nav>
-
+    <FlowShell width={done ? '720px' : '640px'}>
       {done ? (
         <Results answers={answers} onBook={bookCut} onRestart={restart} />
       ) : (
-        <div style={{ maxWidth: '640px', margin: '0 auto', padding: '3rem 1.25rem' }}>
-
-          {/* Progress */}
-          <div style={{ display: 'flex', gap: '6px', marginBottom: '2.5rem' }}>
-            {QUESTIONS.map((q, i) => (
-              <div key={q.id} style={{ flex: 1, height: '3px', borderRadius: '999px', background: i <= step ? '#0a0a0a' : '#f0f0f0' }} />
-            ))}
+        <div key={step} className="page-in">
+          <div className="progress">
+            {QUESTIONS.map((q, i) => <span key={q.id} data-on={i <= step} />)}
           </div>
 
-          <p style={{ fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#aaa', marginBottom: '0.75rem' }}>Style quiz · {step + 1} of {QUESTIONS.length}</p>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 600, letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>{question.title}</h1>
-          <p style={{ fontSize: '0.9rem', color: '#aaa', fontWeight: 300, marginBottom: '2rem', lineHeight: 1.6 }}>{question.hint || 'Pick the one closest to you.'}</p>
+          <p className="eyebrow" style={{ marginBottom: '0.75rem' }}>Style quiz · {step + 1} of {QUESTIONS.length}</p>
+          <h1 className="page-title">{question.title}</h1>
+          <p className="sub" style={{ marginBottom: '2rem' }}>{question.hint || 'Pick the one closest to you.'}</p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${question.visual ? '160px' : '180px'}, 1fr))`, gap: '10px' }}>
+          <div className="stagger" style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${question.visual ? '150px' : '180px'}, 1fr))`, gap: '10px' }}>
             {question.options.map((option) => {
               const active = answers[question.id] === option.value
               return (
                 <button
                   key={option.value}
                   onClick={() => choose(option.value)}
-                  style={{ display: 'flex', flexDirection: 'column', alignItems: question.visual ? 'center' : 'flex-start', gap: '0.75rem', padding: '1.25rem 1rem', border: active ? '1px solid #0a0a0a' : '1px solid #f0f0f0', borderRadius: '12px', background: active ? '#0a0a0a' : '#fff', color: active ? '#fff' : '#0a0a0a', cursor: 'pointer', textAlign: question.visual ? 'center' : 'left', transition: 'background 0.15s' }}
-                  onMouseEnter={e => { if (!active) e.currentTarget.style.background = '#fafafa' }}
-                  onMouseLeave={e => { if (!active) e.currentTarget.style.background = '#fff' }}
+                  className="quiz-option"
+                  data-active={active}
+                  style={{ alignItems: question.visual ? 'center' : 'flex-start', textAlign: question.visual ? 'center' : 'left' }}
                 >
                   {question.visual && (
                     <div style={{ height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -143,7 +132,7 @@ export default function StyleQuiz() {
                   )}
                   <div>
                     <p style={{ fontWeight: 500, fontSize: '0.95rem', marginBottom: option.sub ? '0.25rem' : 0 }}>{option.label}</p>
-                    {option.sub && <p style={{ fontSize: '0.78rem', color: active ? 'rgba(255,255,255,0.7)' : '#aaa', lineHeight: 1.45 }}>{option.sub}</p>}
+                    {option.sub && <p style={{ fontSize: '0.78rem', color: active ? 'rgba(247,243,236,0.7)' : 'var(--muted)', lineHeight: 1.45 }}>{option.sub}</p>}
                   </div>
                 </button>
               )
@@ -151,11 +140,11 @@ export default function StyleQuiz() {
           </div>
 
           {step > 0 && (
-            <button onClick={() => setStep(step - 1)} style={{ marginTop: '1.5rem', fontSize: '0.85rem', color: '#aaa', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>← Back</button>
+            <button onClick={() => setStep(step - 1)} className="btn-link" style={{ marginTop: '1.75rem' }}>← Back</button>
           )}
         </div>
       )}
-    </main>
+    </FlowShell>
   )
 }
 
@@ -165,65 +154,55 @@ function Results({ answers, onBook, onRestart }) {
   const runnersUp = rest.slice(0, 2)
 
   return (
-    <div style={{ maxWidth: '720px', margin: '0 auto', padding: '3rem 1.25rem' }}>
-      <p style={{ fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#aaa', marginBottom: '0.75rem' }}>Your best match</p>
-      <h1 style={{ fontSize: '2rem', fontWeight: 600, letterSpacing: '-0.02em', marginBottom: '1.5rem' }}>{top.name}</h1>
+    <div className="page-in">
+      <p className="eyebrow" style={{ marginBottom: '0.75rem' }}>Your best match</p>
+      <h1 className="page-title" style={{ fontSize: 'clamp(2.2rem, 6vw, 3rem)', marginBottom: '1.5rem' }}>{top.name}</h1>
 
-      <div style={{ border: '1px solid #f0f0f0', borderRadius: '16px', overflow: 'hidden', marginBottom: '2rem' }}>
-        <img src={top.image} alt={top.name} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block' }} />
+      <div className="card" style={{ overflow: 'hidden', marginBottom: '2rem', boxShadow: 'var(--shadow-lg)' }}>
+        <div style={{ overflow: 'hidden' }}>
+          <img src={top.image} alt={top.name} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block' }} />
+        </div>
         <div style={{ padding: '1.5rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', gap: '1rem' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 500, padding: '0.25rem 0.75rem', borderRadius: '999px', background: '#f0fdf4', color: '#16a34a' }}>{top.match}% match</span>
-          </div>
-          <p style={{ fontSize: '0.95rem', color: '#555', lineHeight: 1.7, fontWeight: 300, marginBottom: '1rem' }}>{top.description}</p>
+          <span style={{ display: 'inline-block', fontSize: '0.8rem', fontWeight: 600, padding: '0.25rem 0.8rem', borderRadius: '999px', background: 'var(--ok-soft)', color: 'var(--ok)', marginBottom: '0.9rem' }}>{top.match}% match</span>
+          <p className="lead" style={{ fontSize: '0.98rem', marginBottom: '1rem' }}>{top.description}</p>
           {top.reasons.length > 0 && (
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
               {top.reasons.map((r) => (
-                <li key={r} style={{ fontSize: '0.85rem', color: '#0a0a0a' }}>✓ <span style={{ color: '#555' }}>{r}</span></li>
+                <li key={r} style={{ fontSize: '0.88rem' }}><span style={{ color: 'var(--brass)', fontWeight: 700 }}>✓</span> <span style={{ color: 'var(--ink-2)' }}>{r}</span></li>
               ))}
             </ul>
           )}
-          <button
-            onClick={() => onBook(top)}
-            style={{ width: '100%', background: '#0a0a0a', color: '#fff', padding: '0.875rem', borderRadius: '999px', fontSize: '0.9rem', fontWeight: 500, border: 'none', cursor: 'pointer' }}
-          >
-            Book this cut
-          </button>
+          <button onClick={() => onBook(top)} className="btn btn-primary btn-block">Book this cut</button>
         </div>
       </div>
 
       {tips.length > 0 && (
-        <div style={{ background: '#fafafa', border: '1px solid #f0f0f0', borderRadius: '12px', padding: '1.25rem 1.5rem', marginBottom: '2.5rem' }}>
-          <p style={{ fontSize: '0.8rem', fontWeight: 600, marginBottom: '0.6rem' }}>Barber notes</p>
+        <div style={{ background: 'var(--brass-soft)', borderRadius: 'var(--radius)', padding: '1.25rem 1.5rem', marginBottom: '2.5rem' }}>
+          <p className="eyebrow" style={{ marginBottom: '0.6rem' }}>Barber notes</p>
           {tips.map((t) => (
-            <p key={t} style={{ fontSize: '0.85rem', color: '#555', lineHeight: 1.65, marginBottom: '0.4rem' }}>{t}</p>
+            <p key={t} style={{ fontSize: '0.88rem', color: 'var(--ink-2)', lineHeight: 1.65, marginBottom: '0.4rem' }}>{t}</p>
           ))}
         </div>
       )}
 
-      <h2 style={{ fontSize: '1.1rem', fontWeight: 500, marginBottom: '1rem' }}>Also worth a look</h2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px', marginBottom: '2.5rem' }}>
+      <h2 className="section-title" style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>Also worth a look</h2>
+      <div className="stagger" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px', marginBottom: '2.5rem' }}>
         {runnersUp.map((cut) => (
-          <div key={cut.id} style={{ border: '1px solid #f0f0f0', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+          <div key={cut.id} className="card card-hover" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
             <img src={cut.image} alt={cut.name} style={{ width: '100%', aspectRatio: '1', objectFit: 'cover', display: 'block' }} />
-            <div style={{ padding: '1rem 1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
+            <div style={{ padding: '1rem 1.25rem 1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem' }}>
-                <p style={{ fontWeight: 500, fontSize: '0.95rem' }}>{cut.name}</p>
-                <span style={{ fontSize: '0.75rem', color: '#aaa', whiteSpace: 'nowrap' }}>{cut.match}%</span>
+                <p className="font-display" style={{ fontSize: '1.15rem' }}>{cut.name}</p>
+                <span className="sub" style={{ whiteSpace: 'nowrap' }}>{cut.match}%</span>
               </div>
-              <p style={{ fontSize: '0.8rem', color: '#888', lineHeight: 1.6, flex: 1 }}>{cut.description}</p>
-              <button
-                onClick={() => onBook(cut)}
-                style={{ marginTop: '0.5rem', background: '#fff', color: '#0a0a0a', padding: '0.6rem', borderRadius: '999px', fontSize: '0.8rem', fontWeight: 500, border: '1px solid #e8e8e8', cursor: 'pointer' }}
-              >
-                Book this instead
-              </button>
+              <p className="sub" style={{ flex: 1, fontSize: '0.82rem' }}>{cut.description}</p>
+              <button onClick={() => onBook(cut)} className="btn btn-ghost btn-sm" style={{ marginTop: '0.5rem' }}>Book this instead</button>
             </div>
           </div>
         ))}
       </div>
 
-      <button onClick={onRestart} style={{ fontSize: '0.85rem', color: '#aaa', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>↺ Retake the quiz</button>
+      <button onClick={onRestart} className="btn-link">↺ Retake the quiz</button>
     </div>
   )
 }

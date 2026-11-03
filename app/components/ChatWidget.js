@@ -83,8 +83,8 @@ export default function ChatWidget() {
         height: '560px',
         maxHeight: 'calc(100vh - 3rem)',
         borderRadius: '16px',
-        border: '1px solid #f0f0f0',
-        boxShadow: '0 12px 40px rgba(0,0,0,0.12)',
+        border: '1px solid var(--line)',
+        boxShadow: 'var(--shadow-lg)',
       }
 
   return (
@@ -105,8 +105,8 @@ export default function ChatWidget() {
             width: isMobile ? '48px' : '56px',
             height: isMobile ? '48px' : '56px',
             borderRadius: '50%',
-            background: '#0a0a0a',
-            color: '#fff',
+            background: 'var(--ink)',
+            color: 'var(--paper)',
             border: 'none',
             cursor: 'pointer',
             display: 'flex',
@@ -126,25 +126,25 @@ export default function ChatWidget() {
         <div
           style={{
             ...panelStyle,
-            background: '#fff',
+            background: 'var(--surface)',
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            fontFamily: "'Inter', sans-serif",
-            color: '#0a0a0a',
+            fontFamily: 'inherit',
+            color: 'var(--ink)',
             zIndex: 1000,
-            animation: 'aaryacuts-in 0.18s ease-out',
+            animation: 'aaryacuts-in 0.35s var(--ease)',
           }}
         >
           {/* Header */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.25rem', borderBottom: '1px solid #f0f0f0', flexShrink: 0 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.25rem', borderBottom: '1px solid var(--line)', flexShrink: 0 }}>
             <div>
               <p style={{ fontWeight: 600, fontSize: '0.9rem', letterSpacing: '-0.01em' }}>Aarya Cuts</p>
             </div>
             <button
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#aaa', fontSize: '1.25rem', lineHeight: 1, padding: '0.25rem' }}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--muted)', fontSize: '1.25rem', lineHeight: 1, padding: '0.25rem' }}
             >
               ✕
             </button>
@@ -162,10 +162,10 @@ export default function ChatWidget() {
                     fontSize: '0.875rem',
                     lineHeight: 1.55,
                     whiteSpace: 'pre-wrap',
-                    background: m.role === 'user' ? '#0a0a0a' : m.role === 'error' ? 'transparent' : '#fafafa',
-                    color: m.role === 'user' ? '#fff' : m.role === 'error' ? '#bbb' : '#0a0a0a',
+                    background: m.role === 'user' ? 'var(--ink)' : m.role === 'error' ? 'transparent' : 'var(--paper)',
+                    color: m.role === 'user' ? 'var(--paper)' : m.role === 'error' ? 'var(--muted)' : 'var(--ink)',
                     fontStyle: m.role === 'error' ? 'italic' : 'normal',
-                    border: m.role === 'bot' ? '1px solid #f0f0f0' : 'none',
+                    border: m.role === 'bot' ? '1px solid var(--line)' : 'none',
                   }}
                 >
                   {m.text}
@@ -174,7 +174,7 @@ export default function ChatWidget() {
                 {m.cta && (
                   <button
                     onClick={() => { setOpen(false); router.push('/book') }}
-                    style={{ marginTop: '0.6rem', background: '#0a0a0a', color: '#fff', border: 'none', borderRadius: '999px', padding: '0.55rem 1.15rem', fontSize: '0.8rem', fontWeight: 500, cursor: 'pointer' }}
+                    style={{ marginTop: '0.6rem', background: 'var(--ink)', color: 'var(--paper)', border: 'none', borderRadius: '999px', padding: '0.55rem 1.15rem', fontSize: '0.8rem', fontWeight: 500, cursor: 'pointer' }}
                   >
                     Book now →
                   </button>
@@ -183,11 +183,11 @@ export default function ChatWidget() {
             ))}
 
             {loading && (
-              <div style={{ display: 'flex', gap: '4px', padding: '0.7rem 0.95rem', alignSelf: 'flex-start', background: '#fafafa', border: '1px solid #f0f0f0', borderRadius: '12px' }}>
+              <div style={{ display: 'flex', gap: '4px', padding: '0.7rem 0.95rem', alignSelf: 'flex-start', background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: '12px' }}>
                 {[0, 1, 2].map((d) => (
                   <span
                     key={d}
-                    style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#0a0a0a', animation: `aaryacuts-dot 1.2s infinite ${d * 0.18}s` }}
+                    style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--ink)', animation: `aaryacuts-dot 1.2s infinite ${d * 0.18}s` }}
                   />
                 ))}
               </div>
@@ -201,9 +201,9 @@ export default function ChatWidget() {
                 <button
                   key={s}
                   onClick={() => send(s)}
-                  style={{ background: '#fff', border: '1px solid #f0f0f0', borderRadius: '999px', padding: '0.45rem 0.9rem', fontSize: '0.78rem', color: '#555', cursor: 'pointer', transition: 'background 0.15s' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = '#fafafa')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = '#fff')}
+                  style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: '999px', padding: '0.45rem 0.9rem', fontSize: '0.78rem', color: 'var(--ink-2)', cursor: 'pointer', transition: 'background 0.15s' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--paper)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--surface)')}
                 >
                   {s}
                 </button>
@@ -214,7 +214,7 @@ export default function ChatWidget() {
           {/* Input */}
           <form
             onSubmit={(e) => { e.preventDefault(); send(input) }}
-            style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.85rem 1.25rem', borderTop: '1px solid #f0f0f0', flexShrink: 0 }}
+            style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.85rem 1.25rem', borderTop: '1px solid var(--line)', flexShrink: 0 }}
           >
             <input
               ref={inputRef}
@@ -223,7 +223,7 @@ export default function ChatWidget() {
               disabled={loading}
               maxLength={500}
               placeholder="Ask anything..."
-              style={{ flex: 1, border: 'none', outline: 'none', fontSize: '0.875rem', fontFamily: 'inherit', color: '#0a0a0a', background: 'transparent' }}
+              style={{ flex: 1, border: 'none', outline: 'none', fontSize: '0.875rem', fontFamily: 'inherit', color: 'var(--ink)', background: 'transparent' }}
             />
             <button
               type="submit"
@@ -235,8 +235,8 @@ export default function ChatWidget() {
                 borderRadius: '50%',
                 border: 'none',
                 flexShrink: 0,
-                background: loading || !input.trim() ? '#f0f0f0' : '#0a0a0a',
-                color: loading || !input.trim() ? '#bbb' : '#fff',
+                background: loading || !input.trim() ? 'var(--line)' : 'var(--ink)',
+                color: loading || !input.trim() ? 'var(--muted)' : 'var(--paper)',
                 cursor: loading || !input.trim() ? 'default' : 'pointer',
                 display: 'flex',
                 alignItems: 'center',

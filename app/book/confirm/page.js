@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import AddToCalendar from '@/app/components/AddToCalendar'
+import FlowShell, { Loading, Check } from '@/app/components/FlowShell'
 
 export default function Confirm() {
   const [service, setService] = useState(null)
@@ -80,106 +81,70 @@ export default function Confirm() {
 
   if (done) {
     return (
-      <main style={{ fontFamily: "'Inter', sans-serif", minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '2rem', background: '#fff' }}>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-        <div style={{ fontSize: '3rem', marginBottom: '1.5rem' }}>✂️</div>
-        <h1 style={{ fontSize: '1.75rem', fontWeight: 600, letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>You're booked!</h1>
-        <p style={{ fontSize: '0.9rem', color: '#aaa', fontWeight: 300, marginBottom: '2.5rem' }}>Check your email for confirmation. See you soon.</p>
+      <main className="center-screen page-in">
+        <Check />
+        <h1 className="page-title">You&apos;re booked!</h1>
+        <p className="sub" style={{ marginBottom: '2.5rem' }}>Check your email for confirmation. See you soon.</p>
         <AddToCalendar appointment={bookedAppointment} />
-        <button onClick={() => router.push('/')} style={{ background: '#0a0a0a', color: '#fff', padding: '0.875rem 2.5rem', borderRadius: '999px', fontSize: '0.9rem', fontWeight: 500, border: 'none', cursor: 'pointer' }}>
-          Back to home
-        </button>
+        <button onClick={() => router.push('/')} className="btn btn-primary">Back to home</button>
       </main>
     )
   }
 
-  if (!service || !barber || !slot) return <p style={{ padding: '2rem', fontFamily: 'sans-serif' }}>Loading...</p>
+  if (!service || !barber || !slot) return <Loading />
 
   return (
-    <main style={{ fontFamily: "'Inter', sans-serif", background: '#fff', color: '#0a0a0a', minHeight: '100vh' }}>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <FlowShell step={4}>
+      <p className="eyebrow" style={{ marginBottom: '0.75rem' }}>Step 4 of 4</p>
+      <h1 className="page-title">Confirm your booking</h1>
+      <p className="sub" style={{ marginBottom: '2rem' }}>Review your details and confirm.</p>
 
-      <button onClick={() => router.push('/')} style={{ position: 'fixed', top: '1.25rem', left: '1.25rem', background: '#0a0a0a', color: '#fff', border: 'none', borderRadius: '999px', padding: '0.5rem 1rem', fontSize: '0.8rem', fontWeight: 500, cursor: 'pointer', zIndex: 999 }}>← Home</button>
-
-      <nav style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '1.25rem 2rem', borderBottom: '1px solid #f0f0f0' }}>
-        <span style={{ fontWeight: 600, fontSize: '1rem', letterSpacing: '-0.01em' }}>Aarya Cuts</span>
-      </nav>
-
-      <div style={{ maxWidth: '580px', margin: '0 auto', padding: '3rem 2rem' }}>
-
-        {/* Progress */}
-        <div style={{ display: 'flex', gap: '6px', marginBottom: '2.5rem' }}>
-          {[1,2,3,4].map((s) => (
-            <div key={s} style={{ flex: 1, height: '3px', borderRadius: '999px', background: '#0a0a0a' }} />
-          ))}
-        </div>
-
-        <p style={{ fontSize: '0.75rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#aaa', marginBottom: '0.75rem' }}>Step 4 of 4</p>
-        <h1 style={{ fontSize: '1.75rem', fontWeight: 600, letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>Confirm your booking</h1>
-        <p style={{ fontSize: '0.9rem', color: '#aaa', fontWeight: 300, marginBottom: '2rem' }}>Review your details and confirm.</p>
-
-        {/* Summary */}
-        <div style={{ border: '1px solid #f0f0f0', borderRadius: '12px', overflow: 'hidden', marginBottom: '1.5rem' }}>
-          {[
-            { label: 'Service', value: service.name },
-            { label: 'Barber', value: barber.name },
-            { label: 'Date', value: new Date(slot.slot_date + 'T00:00:00').toLocaleDateString('default', { weekday: 'long', month: 'long', day: 'numeric' }) },
-            { label: 'Time', value: formatTime(slot.start_time) },
-            { label: 'Total', value: `$${service.price}` },
-          ].map((row, i, arr) => (
-            <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.5rem', borderBottom: i < arr.length - 1 ? '1px solid #f0f0f0' : 'none' }}>
-              <span style={{ fontSize: '0.85rem', color: '#aaa' }}>{row.label}</span>
-              <span style={{ fontSize: '0.9rem', fontWeight: i === arr.length - 1 ? 600 : 500 }}>{row.value}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Form */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
-          <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', color: '#555', marginBottom: '0.4rem' }}>Full name</label>
-            <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="John Smith" style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid #e8e8e8', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }} />
+      {/* Summary */}
+      <div className="card" style={{ overflow: 'hidden', marginBottom: '1.75rem' }}>
+        {[
+          { label: 'Service', value: service.name },
+          { label: 'Barber', value: barber.name },
+          { label: 'Date', value: new Date(slot.slot_date + 'T00:00:00').toLocaleDateString('default', { weekday: 'long', month: 'long', day: 'numeric' }) },
+          { label: 'Time', value: formatTime(slot.start_time) },
+          { label: 'Total', value: `$${service.price}` },
+        ].map((row, i, arr) => (
+          <div key={row.label} className="summary-row">
+            <span className="sub">{row.label}</span>
+            <span style={i === arr.length - 1 ? { fontFamily: 'var(--font-display)', fontSize: '1.4rem' } : { fontWeight: 500, fontSize: '0.92rem' }}>{row.value}</span>
           </div>
-          <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', color: '#555', marginBottom: '0.4rem' }}>Email</label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="john@example.com" style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid #e8e8e8', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box' }} />
-          </div>
-          <div>
-  <label style={{ display: 'block', fontSize: '0.8rem', color: '#555', marginBottom: '0.4rem' }}>Notes <span style={{ color: '#ccc' }}>(optional — any details for your barber)</span></label>
-  <textarea
-    value={notes}
-    onChange={(e) => setNotes(e.target.value)}
-    placeholder="e.g. I want a skin fade with a hard part..."
-    rows={3}
-    style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid #e8e8e8', borderRadius: '8px', fontSize: '0.9rem', outline: 'none', boxSizing: 'border-box', resize: 'vertical', fontFamily: "'Inter', sans-serif" }}
-  />
-</div>
-        </div>
-
-       <button
-  onClick={handlePayNow}
-  disabled={loading}
-  style={{ width: '100%', background: '#635BFF', color: '#fff', padding: '0.875rem', borderRadius: '999px', fontSize: '0.9rem', fontWeight: 500, border: 'none', cursor: 'pointer', opacity: loading ? 0.6 : 1, marginBottom: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem' }}
->
-  {loading ? 'Redirecting to Stripe...' : (
-    <>
-      {/* Place your stripe-logo-white.png in your public/images/ folder */}
-      <img src="/images/stripe-logo-white.png" alt="Stripe" style={{ height: '18px', objectFit: 'contain' }} />
-      <span>Pay now with Stripe — ${service?.price}</span>
-    </>
-  )}
-</button>
-
-<button
-  onClick={handleConfirm}
-  disabled={loading}
-  style={{ width: '100%', background: '#fff', color: '#0a0a0a', padding: '0.875rem', borderRadius: '999px', fontSize: '0.9rem', fontWeight: 500, border: '1px solid #e8e8e8', cursor: 'pointer', opacity: loading ? 0.6 : 1 }}
->
-  {loading ? 'Booking...' : 'Reserve now, pay at appointment'}
-</button>
-
-        <button onClick={() => router.back()} style={{ marginTop: '1.5rem', fontSize: '0.85rem', color: '#aaa', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>← Back</button>
+        ))}
       </div>
-    </main>
+
+      {/* Form */}
+      <div className="field" style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem', marginBottom: '1.75rem' }}>
+        <div>
+          <label htmlFor="name">Full name</label>
+          <input id="name" className="input" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="John Smith" />
+        </div>
+        <div>
+          <label htmlFor="email">Email</label>
+          <input id="email" className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="john@example.com" />
+        </div>
+        <div>
+          <label htmlFor="notes">Notes <span style={{ color: 'var(--muted)', fontWeight: 400 }}>(optional — any details for your barber)</span></label>
+          <textarea id="notes" className="input" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. I want a skin fade with a hard part..." rows={3} style={{ resize: 'vertical' }} />
+        </div>
+      </div>
+
+      <button onClick={handlePayNow} disabled={loading} className="btn btn-stripe btn-block" style={{ opacity: loading ? 0.6 : 1, marginBottom: '0.75rem' }}>
+        {loading ? 'Redirecting to Stripe...' : (
+          <>
+            <img src="/images/stripe-logo-white.png" alt="Stripe" style={{ height: '18px', objectFit: 'contain' }} />
+            <span>Pay now with Stripe — ${service?.price}</span>
+          </>
+        )}
+      </button>
+
+      <button onClick={handleConfirm} disabled={loading} className="btn btn-ghost btn-block" style={{ opacity: loading ? 0.6 : 1 }}>
+        {loading ? 'Booking...' : 'Reserve now, pay at appointment'}
+      </button>
+
+      <button onClick={() => router.back()} className="btn-link" style={{ marginTop: '1.75rem' }}>← Back</button>
+    </FlowShell>
   )
 }
