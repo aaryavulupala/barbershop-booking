@@ -32,7 +32,9 @@ def main():
         return
     run("git", "config", "user.name", "Aarya Vulupala")
     run("git", "config", "user.email", "aaryavulupala0@gmail.com")
-    count = min(random.randint(2, 5), len(remaining))
+    requested = os.environ.get("COMMIT_COUNT", "").strip()
+    count = int(requested) if requested.isdigit() else random.randint(2, 5)
+    count = min(count, len(remaining))
     for sol in remaining[:count]:
         path = f"leetcode/{sol['slug']}.py"
         os.makedirs("leetcode", exist_ok=True)
